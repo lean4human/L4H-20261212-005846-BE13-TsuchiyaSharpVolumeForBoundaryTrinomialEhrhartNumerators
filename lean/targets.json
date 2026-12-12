@@ -24,6 +24,30 @@
           "value": "逐一确定指数与首项系数给定时的最大值，将给出任意维数下的最优体积界，并保证每对允许的参数都能实现对应的最大体积。"
         }
       },
+      "review": {
+        "boundary_cases": "The source includes both parameter endpoints of two. The case of exponent one and the case of leading coefficient one are handled separately in the paper. Degrees exceeding the dimension cannot satisfy the full numerator equality.",
+        "correspondence": {
+          "conclusion": "For each fixed parameter pair a proposed natural value must dominate all admissible normalized volumes and belong to that attainable set. The manuscript requires the proof submission to give its exact value.",
+          "correspondence": "The proposition builds the attainable set with all source hypotheses and applies IsGreatest to certify a candidate. The order conclusion and membership conclusion encode the bound and its attainment respectively.",
+          "definitions": "A lattice polytope is encoded by a full-dimensional finite integer convex hull. Lattice-point counts define its Ehrhart series, and volume is normalized by the coordinate standard simplex.",
+          "hypotheses": "The full numerator has constant coefficient one, a positive middle coefficient and the fixed leading coefficient. The two exponents and the lower bounds agree with the boundary case in the paper.",
+          "reviewer": "site-review-KhxoP_4VbkFJc-95rgKjCVVmRv9MtsjOPbbgQJ0Sy-Y",
+          "scope": "The preceding estimates retain the exponent and leading coefficient. The next paragraph separately considers removal of the exponent dependence, and page fifteen asks for the optimum with only the leading coefficient fixed.",
+          "source_statement": "The final sentence of Remark One dot Four leaves two optimal bounds undetermined. This proposition takes the branch where the larger exponent is twice the smaller and the smaller exponent and leading coefficient are both at least two."
+        },
+        "dependencies": "Lean uses Mathlib’s lattice-coordinate, convex hull, affine span, formal series, measure and order definitions. The paper and the fixed upstream theorem are mathematical evidence for the bounds and are cited outside the frozen target.",
+        "domains": "Dimensions and the three positive integer parameters are encoded as naturals with their named lower bounds. Integer points map into the corresponding finite real coordinate space, and normalized volumes are compared in the reals.",
+        "evidence": {
+          "audit_sha256": "4fe6943dcb714bfc2c148b18b78f5baed9808f99d3dc5c1a1dbebb7d73fdbeee",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f78982ff16fd4345dc93ec88ecfe69bd2dae7ae1e0b1824904010b7e38af32f4"
+        },
+        "nonvacuity": "Example Four dot Five exhibits an admissible simplex for every permitted pair, with normalized volume four times one plus the leading coefficient. Theorem One dot Two gives a finite upper bound at each pair.",
+        "preparer": "site-publication-5f7f6513beb656d806fb6d51e571884b4ee0bc61",
+        "reviewer": "site-review-KhxoP_4VbkFJc-95rgKjCVVmRv9MtsjOPbbgQJ0Sy-Y",
+        "source_sha256": "4c196555fccb7a5b9d37faa9e1d6ac9480add48a2a7580e6e096933b17b039f7",
+        "target_digest": "9fb4ca37e7929cf473e5c63bfe9992ffc94d04bbcc8d4e5314808f2b74cfb9a4"
+      },
       "source": {
         "authors": [
           "Akiyoshi Tsuchiya"
@@ -34,7 +58,7 @@
         "revision": "5f7f6513beb656d806fb6d51e571884b4ee0bc61",
         "sha256": "4c196555fccb7a5b9d37faa9e1d6ac9480add48a2a7580e6e096933b17b039f7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9fb4ca37e7929cf473e5c63bfe9992ffc94d04bbcc8d4e5314808f2b74cfb9a4"
     }
   }
