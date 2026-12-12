@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each fixed pair of integers $k,b\\ge2$, determine the greatest possible normalized volume $M(k,b)$",
+      "id": "fixed-parameters",
+      "lean_fragment": "∃ maximumVolume : ℕ → ℕ → ℕ,\n    ∀ (k b : ℕ), 2 ≤ k → 2 ≤ b →\n      IsGreatest (attainableVolumes k b) (maximumVolume k b : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $d$ be a nonnegative integer and let $P\\subseteq\\mathbb{R}^d$ be a full-dimensional lattice polytope, the convex hull of a finite set of points in $\\mathbb{Z}^d$.",
+      "id": "lattice-polytope",
+      "lean_fragment": "∃ (d : ℕ) (vertices : Finset (Fin d → ℤ)) (a : ℕ),\n      1 ≤ a ∧ affineSpan ℝ (realGenerators d vertices) = ⊤ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\sum_{j\\ge0}\\lvert jP\\cap\\mathbb{Z}^d\\rvert t^j=\\frac{h_P^*(t)}{(1-t)^{d+1}}.$$",
+      "id": "ehrhart-series",
+      "lean_fragment": "let ehrhartCount (d : ℕ) (P : Set (Fin d → ℝ)) (m : ℕ) : ℕ :=\n    Nat.card {z : Fin d → ℤ // realPoint d z ∈ (m : ℝ) • P}\n  let ehrhartNumerator (d : ℕ) (P : Set (Fin d → ℝ)) : PowerSeries ℤ :=\n    (PowerSeries.mk fun m => (ehrhartCount d P m : ℤ)) * (1 - PowerSeries.X) ^ (d + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The displayed trinomial is an equality of entire polynomials with integers $a\\ge1$, $b\\ge2$, and $k\\ge2$.",
+      "id": "entire-trinomial",
+      "lean_fragment": "1 ≤ a ∧ affineSpan ℝ (realGenerators d vertices) = ⊤ ∧\n      ehrhartNumerator d (polytope d vertices) =\n        1 + PowerSeries.C (a : ℤ) * PowerSeries.X ^ k +\n          PowerSeries.C (b : ℤ) * PowerSeries.X ^ (2 * k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The normalized volume is $\\operatorname{vol}(P)=h_P^*(1)=d!\\,\\operatorname{vol}_{\\mathrm{Eucl}}(P)$.",
+      "id": "normalized-volume",
+      "lean_fragment": "let standardPoints (d : ℕ) : Fin (d + 1) → (Fin d → ℝ) :=\n    Fin.cases 0 (fun i => Pi.single i 1)\n  let standardSimplex (d : ℕ) : Set (Fin d → ℝ) :=\n    convexHull ℝ (Set.range (standardPoints d))\n  let normalizedVolume (d : ℕ) (P : Set (Fin d → ℝ)) : ℝ :=\n    (MeasureTheory.volume P).toReal / (MeasureTheory.volume (standardSimplex d)).toReal",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give the exact value as a function of $k$ and $b$. Prove that every admissible polytope has normalized volume at most $M(k,b)$",
+      "id": "sharp-upper-bound",
+      "lean_fragment": "∀ (k b : ℕ), 2 ≤ k → 2 ≤ b →\n      IsGreatest (attainableVolumes k b) (maximumVolume k b : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that this value is attained for each pair.",
+      "id": "attainment",
+      "lean_fragment": "normalizedVolume d (polytope d vertices) = v}\n  ∃ maximumVolume : ℕ → ℕ → ℕ,\n    ∀ (k b : ℕ), 2 ≤ k → 2 ≤ b →\n      IsGreatest (attainableVolumes k b) (maximumVolume k b : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5f7f6513beb656d806fb6d51e571884b4ee0bc61",
+  "reading": {
+    "en": {
+      "contribution": "The statement asks for the exact greatest normalized volume for each fixed smaller exponent and leading coefficient. Both the dimension and the positive middle coefficient may vary. The Lean statement certifies a proposed value by requiring an upper bound and an attaining polytope for each pair.",
+      "credit": "Akiyoshi Tsuchiya identifies the open boundary case in his remark and gives upper and lower estimates in the same paper. Trureturing proves a uniform linear upper bound for his separate numbered question.",
+      "motivation": "Tsuchiya gives volume estimates for lattice polytopes with a trinomial Ehrhart numerator. He leaves the sharp boundary estimate open when the larger exponent is twice the smaller exponent and both the smaller exponent and the leading coefficient are at least two.",
+      "statement": "For each fixed pair of integers $k,b\\ge2$, determine the greatest possible normalized volume $M(k,b)$ of a lattice polytope $P$ with Ehrhart numerator $h_P^*(t)=1+at^k+bt^{2k}$, allowing the dimension and the positive integer $a$ to vary.\n\nGive the exact value as a function of $k$ and $b$. Prove that every admissible polytope has normalized volume at most $M(k,b)$ and that this value is attained for each pair.",
+      "title": "Sharp lattice polytope volume bounds in Tsuchiya’s boundary trinomial case"
+    },
+    "zh": {
+      "contribution": "题面要求对每一组固定的中间项指数和首项系数，确定归一化体积的确切最大值。维数和正的中间项系数均可变化。Lean 要求候选值界住所有合格格多面体，并能由其中一个达到。",
+      "credit": "原提问和论文中的上下界归于 Akiyoshi Tsuchiya。Trureturing 的成果为他另行编号的问题给出统一线性上界。",
+      "motivation": "Akiyoshi Tsuchiya在论文中给出三项式 Ehrhart 分子对应的格多面体体积估计。末项指数等于中间项指数的两倍，且中间项指数和首项系数均至少为二时，他在备注中保留了最优界问题。",
+      "statement": "对每一对固定的整数 $k,b\\ge2$，求 Ehrhart 分子为 $h_P^*(t)=1+at^k+bt^{2k}$ 的格多面体 $P$ 所能达到的最大归一化体积 $M(k,b)$。维数和正整数 $a$ 均可变化。\n\n请给出 $M(k,b)$ 关于 $k$ 和 $b$ 的确切值，证明所有满足条件的多面体的归一化体积都不超过该值，并证明每对参数下均能达到这个值。",
+      "title": "Tsuchiya 边界三项式情形的格多面体最优体积界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-005846-BE13-TsuchiyaSharpVolumeForBoundaryTrinomialEhrhartNumerators",
+  "review_scope": {
+    "boundary_cases": "The source includes both parameter endpoints of two. The case of exponent one and the case of leading coefficient one are handled separately in the paper. Degrees exceeding the dimension cannot satisfy the full numerator equality.",
+    "correspondence": {
+      "conclusion": "For each fixed parameter pair a proposed natural value must dominate all admissible normalized volumes and belong to that attainable set. The manuscript requires the proof submission to give its exact value.",
+      "correspondence": "The proposition builds the attainable set with all source hypotheses and applies IsGreatest to certify a candidate. The order conclusion and membership conclusion encode the bound and its attainment respectively.",
+      "definitions": "A lattice polytope is encoded by a full-dimensional finite integer convex hull. Lattice-point counts define its Ehrhart series, and volume is normalized by the coordinate standard simplex.",
+      "hypotheses": "The full numerator has constant coefficient one, a positive middle coefficient and the fixed leading coefficient. The two exponents and the lower bounds agree with the boundary case in the paper.",
+      "reviewer": "site-review-KhxoP_4VbkFJc-95rgKjCVVmRv9MtsjOPbbgQJ0Sy-Y",
+      "scope": "The preceding estimates retain the exponent and leading coefficient. The next paragraph separately considers removal of the exponent dependence, and page fifteen asks for the optimum with only the leading coefficient fixed.",
+      "source_statement": "The final sentence of Remark One dot Four leaves two optimal bounds undetermined. This proposition takes the branch where the larger exponent is twice the smaller and the smaller exponent and leading coefficient are both at least two."
+    },
+    "dependencies": "Lean uses Mathlib’s lattice-coordinate, convex hull, affine span, formal series, measure and order definitions. The paper and the fixed upstream theorem are mathematical evidence for the bounds and are cited outside the frozen target.",
+    "domains": "Dimensions and the three positive integer parameters are encoded as naturals with their named lower bounds. Integer points map into the corresponding finite real coordinate space, and normalized volumes are compared in the reals.",
+    "nonvacuity": "Example Four dot Five exhibits an admissible simplex for every permitted pair, with normalized volume four times one plus the leading coefficient. Theorem One dot Two gives a finite upper bound at each pair.",
+    "preparer": "site-publication-5f7f6513beb656d806fb6d51e571884b4ee0bc61",
+    "reviewer": "site-review-KhxoP_4VbkFJc-95rgKjCVVmRv9MtsjOPbbgQJ0Sy-Y",
+    "source_sha256": "4c196555fccb7a5b9d37faa9e1d6ac9480add48a2a7580e6e096933b17b039f7",
+    "target_digest": "9fb4ca37e7929cf473e5c63bfe9992ffc94d04bbcc8d4e5314808f2b74cfb9a4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Akiyoshi Tsuchiya"
+    ],
+    "locator": "Section One, Remark One dot Four, page two, final sentence of the remark, concerning the boundary case.",
+    "path": "README.md",
+    "prior_credit": "Tsuchiya’s Theorem One dot Two and Proposition Four dot Three give upper bounds, and his Example Four dot Five supplies a lower bound through a family of lattice simplices. The Trureturing theorem for Question Four dot Six establishes a uniform linear upper bound.",
+    "revision": "5f7f6513beb656d806fb6d51e571884b4ee0bc61",
+    "sha256": "4c196555fccb7a5b9d37faa9e1d6ac9480add48a2a7580e6e096933b17b039f7"
+  },
+  "source_digest": "4c196555fccb7a5b9d37faa9e1d6ac9480add48a2a7580e6e096933b17b039f7",
+  "sources": {
+    "README.md": {
+      "sha256": "4c196555fccb7a5b9d37faa9e1d6ac9480add48a2a7580e6e096933b17b039f7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Pointwise\n\ndef wishpool_target_prop : Prop :=\n  let realPoint (d : ℕ) (z : Fin d → ℤ) : Fin d → ℝ :=\n    fun i => (z i : ℝ)\n  let realGenerators (d : ℕ) (vertices : Finset (Fin d → ℤ)) : Set (Fin d → ℝ) :=\n    realPoint d '' (vertices : Set (Fin d → ℤ))\n  let polytope (d : ℕ) (vertices : Finset (Fin d → ℤ)) : Set (Fin d → ℝ) :=\n    convexHull ℝ (realGenerators d vertices)\n  let ehrhartCount (d : ℕ) (P : Set (Fin d → ℝ)) (m : ℕ) : ℕ :=\n    Nat.card {z : Fin d → ℤ // realPoint d z ∈ (m : ℝ) • P}\n  let ehrhartNumerator (d : ℕ) (P : Set (Fin d → ℝ)) : PowerSeries ℤ :=\n    (PowerSeries.mk fun m => (ehrhartCount d P m : ℤ)) * (1 - PowerSeries.X) ^ (d + 1)\n  let standardPoints (d : ℕ) : Fin (d + 1) → (Fin d → ℝ) :=\n    Fin.cases 0 (fun i => Pi.single i 1)\n  let standardSimplex (d : ℕ) : Set (Fin d → ℝ) :=\n    convexHull ℝ (Set.range (standardPoints d))\n  let normalizedVolume (d : ℕ) (P : Set (Fin d → ℝ)) : ℝ :=\n    (MeasureTheory.volume P).toReal / (MeasureTheory.volume (standardSimplex d)).toReal\n  let attainableVolumes (k b : ℕ) : Set ℝ :=\n    {v | ∃ (d : ℕ) (vertices : Finset (Fin d → ℤ)) (a : ℕ),\n      1 ≤ a ∧ affineSpan ℝ (realGenerators d vertices) = ⊤ ∧\n      ehrhartNumerator d (polytope d vertices) =\n        1 + PowerSeries.C (a : ℤ) * PowerSeries.X ^ k +\n          PowerSeries.C (b : ℤ) * PowerSeries.X ^ (2 * k) ∧\n      normalizedVolume d (polytope d vertices) = v}\n  ∃ maximumVolume : ℕ → ℕ → ℕ,\n    ∀ (k b : ℕ), 2 ≤ k → 2 ≤ b →\n      IsGreatest (attainableVolumes k b) (maximumVolume k b : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "9fb4ca37e7929cf473e5c63bfe9992ffc94d04bbcc8d4e5314808f2b74cfb9a4"
+  },
+  "target_id": "proposition"
+}
