@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-005846-BE13-TsuchiyaSharpVolumeForBoundaryTrinomialEhrhartNumerators",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each fixed pair of integers $k,b\\ge2$, determine the greatest possible normalized volume $M(k,b)$ of a lattice polytope $P$ with Ehrhart numerator $h_P^*(t)=1+at^k+bt^{2k}$, allowing the dimension and the positive integer $a$ to vary.\n\nGive the exact value as a function of $k$ and $b$. Prove that every admissible polytope has normalized volume at most $M(k,b)$ and that this value is attained for each pair.",
+          "title": "Sharp lattice polytope volume bounds in Tsuchiya’s boundary trinomial case",
+          "value": "Determining the maximum for each exponent and leading coefficient would give a sharp volume bound in arbitrary dimension, with an attaining volume for every allowed pair."
+        },
+        "zh": {
+          "statement": "对每一对固定的整数 $k,b\\ge2$，求 Ehrhart 分子为 $h_P^*(t)=1+at^k+bt^{2k}$ 的格多面体 $P$ 所能达到的最大归一化体积 $M(k,b)$。维数和正整数 $a$ 均可变化。\n\n请给出 $M(k,b)$ 关于 $k$ 和 $b$ 的确切值，证明所有满足条件的多面体的归一化体积都不超过该值，并证明每对参数下均能达到这个值。",
+          "title": "Tsuchiya 边界三项式情形的格多面体最优体积界",
+          "value": "逐一确定指数与首项系数给定时的最大值，将给出任意维数下的最优体积界，并保证每对允许的参数都能实现对应的最大体积。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Akiyoshi Tsuchiya"
+        ],
+        "locator": "Section One, Remark One dot Four, page two, final sentence of the remark, concerning the boundary case.",
+        "path": "README.md",
+        "prior_credit": "Tsuchiya’s Theorem One dot Two and Proposition Four dot Three give upper bounds, and his Example Four dot Five supplies a lower bound through a family of lattice simplices. The Trureturing theorem for Question Four dot Six establishes a uniform linear upper bound.",
+        "revision": "5f7f6513beb656d806fb6d51e571884b4ee0bc61",
+        "sha256": "4c196555fccb7a5b9d37faa9e1d6ac9480add48a2a7580e6e096933b17b039f7"
+      },
+      "state": "preparing",
+      "target_digest": "9fb4ca37e7929cf473e5c63bfe9992ffc94d04bbcc8d4e5314808f2b74cfb9a4"
+    }
+  }
 }
