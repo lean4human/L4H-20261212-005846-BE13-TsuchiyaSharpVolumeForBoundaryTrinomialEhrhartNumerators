@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both lower endpoints are included, and the function values on off-domain pairs are unrestricted.",
+      "clause": "fixed-parameters",
+      "conclusion": "Each valid pair receives a value certified to be greatest in its own admissible class.",
+      "definitions": "The inputs are the middle exponent and the leading coefficient, and the output is an integer normalized volume.",
+      "dependencies": "The parameter interpretation comes from the boundary branch of Remark One dot Four and the comparison with the preceding theorem.",
+      "hypotheses": "Each parameter is an integer at least two, so the natural-number encoding represents the same domain.",
+      "nonvacuity": "Example Four dot Five constructs an admissible simplex at each pair of parameters in this domain.",
+      "quantifiers": "The outer witness assigns a value to every pair, and the universal quantifier then checks each allowed pair separately.",
+      "scope_and_credit": "Tsuchiya identifies the unresolved boundary case on page two. The per-pair reading retains both parameters from the surrounding bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension zero is allowed at the coordinate level and is excluded by the required positive-degree numerator.",
+      "clause": "lattice-polytope",
+      "conclusion": "Membership ranges over precisely the full-dimensional lattice polytopes with the required numerator.",
+      "definitions": "The carrier is the real convex hull of the coordinatewise image of the finite lattice generators.",
+      "dependencies": "The real coordinate map, finite convex hull and affine span realize the ambient convention in the opening of Section One.",
+      "hypotheses": "The affine-span test imposes full dimension in the chosen ambient coordinate space.",
+      "nonvacuity": "The repeated-height simplices in Example Four dot Five have the stated full dimension and supply admissible generators.",
+      "quantifiers": "The attainable set ranges over every natural dimension and every finite set of integer-coordinate generators.",
+      "scope_and_credit": "The lattice-polytope setting is from Tsuchiya’s introduction and applies to all dimensions in the cited boundary case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dilation zero a nonempty polytope becomes the origin, giving the required constant coefficient of one.",
+      "clause": "ehrhart-series",
+      "conclusion": "The Lean power series is the entire Ehrhart numerator defined by the source generating function.",
+      "definitions": "The subtype counts the lattice intersection. Multiplying its integer series by the displayed denominator recovers the numerator.",
+      "dependencies": "The denominator is invertible as a formal series because its constant coefficient is one, which validates the multiplication encoding.",
+      "hypotheses": "Each admissible polytope is a nonempty bounded finite convex hull, so every lattice count is finite.",
+      "nonvacuity": "The finite coefficient at every index is the actual lattice count and Example Four dot Five realizes the required series.",
+      "quantifiers": "The coefficient index ranges over all nonnegative integer dilation factors, with a count of all lattice points in each dilate.",
+      "scope_and_credit": "Page one gives the standard Ehrhart-series definition and credits Beck and Robins for the underlying facts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two positive degrees are distinct throughout the allowed range, and the leading term has nonzero coefficient.",
+      "clause": "entire-trinomial",
+      "conclusion": "Equality in the integer power series fixes every coefficient, including the omitted coefficients, which are zero.",
+      "definitions": "Constant embeddings of the coefficients multiply the specified powers of the formal indeterminate.",
+      "dependencies": "The boundary specialization replaces the last exponent of the introduction’s trinomial by twice the middle exponent.",
+      "hypotheses": "The middle coefficient is positive, and the outer target imposes the lower bounds on exponent and leading coefficient.",
+      "nonvacuity": "Example Four dot Five has middle coefficient three times the leading coefficient plus three for every allowed pair.",
+      "quantifiers": "The two external inputs are fixed and the natural middle coefficient is existential within the admissible-family definition.",
+      "scope_and_credit": "Remark One dot Four identifies the boundary branch, and Theorem One dot Two records the full coefficient form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension zero the standard point has unit volume, in agreement with the zero factorial convention.",
+      "clause": "normalized-volume",
+      "conclusion": "The quotient is factorial times Euclidean volume and hence the integer obtained by evaluating the Ehrhart numerator at one.",
+      "definitions": "The denominator is the Euclidean volume of the convex hull of zero and the coordinate unit vectors in that dimension.",
+      "dependencies": "The normalization uses the standard simplex volume and the Ehrhart volume identity given in the introduction.",
+      "hypotheses": "In each dimension the reference simplex has finite positive volume, and the admissible convex hull is compact.",
+      "nonvacuity": "The reference volume is positive, and the sample simplices give actual normalized volumes in each allowed parameter class.",
+      "quantifiers": "The same volume normalization applies to the polytope under consideration in each ambient dimension.",
+      "scope_and_credit": "The normalized volume is the quantity defined on page one and used throughout Tsuchiya’s bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes equality, which is essential to certifying a sharp bound.",
+      "clause": "sharp-upper-bound",
+      "conclusion": "Lean certifies that a candidate is an upper bound, while the manuscript asks the answer to identify the candidate explicitly.",
+      "definitions": "The upper-bound component of IsGreatest compares the candidate value to every normalized volume in the set.",
+      "dependencies": "The order relation is on real volumes, with the integral candidate coerced to a real number for comparison.",
+      "hypotheses": "Attainable volumes retain the full-dimensionality, positivity and entire trinomial hypotheses.",
+      "nonvacuity": "The construction on page fifteen makes the attainable set nonempty at each pair, and Theorem One dot Two bounds it.",
+      "quantifiers": "For each allowed pair the upper-bound component applies to every element of that pair’s attainable set.",
+      "scope_and_credit": "This is the per-pair optimum from Remark One dot Four. Theorem One dot Two and Proposition Four dot Three provide auxiliary bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The requirement applies also when either parameter takes its lower endpoint of two.",
+      "clause": "attainment",
+      "conclusion": "The candidate is attained in every permitted class, so it certifies a maximum together with the upper-bound component.",
+      "definitions": "The membership component of IsGreatest gives an admissible polytope whose normalized volume equals the proposed value.",
+      "dependencies": "The definition of attainableVolumes expands membership to an equality of the volume of a single admissible polytope.",
+      "hypotheses": "The witness is required to satisfy all admissibility conditions inside the same attainable set.",
+      "nonvacuity": "Example Four dot Five establishes nonemptiness and a lower bound for every pair. An exact answer must attain its stated value.",
+      "quantifiers": "Each fixed allowed pair must have a witness polytope, with its dimension, finite generators and middle coefficient.",
+      "scope_and_credit": "Tsuchiya’s example supplies feasible instances. The fixed Trureturing result supplies a uniform bound for Question Four dot Six.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f78982ff16fd4345dc93ec88ecfe69bd2dae7ae1e0b1824904010b7e38af32f4",
+  "repository": "lean4human/L4H-20261212-005846-BE13-TsuchiyaSharpVolumeForBoundaryTrinomialEhrhartNumerators",
+  "reviewer_operation": "site-review-KhxoP_4VbkFJc-95rgKjCVVmRv9MtsjOPbbgQJ0Sy-Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English manuscript states the boundary branch of Tsuchiya’s Remark One dot Four as a per-pair maximum problem, consistent with the preceding bounds that depend on the exponent and the leading coefficient. The first page supplies the definitions of numerator and normalized volume. Theorem One dot Two fixes the coefficient and exponent ranges, and Example Four dot Five confirms that each class is nonempty. The later fixed-leading-coefficient problem ranges over the exponent, and Question Four dot Six asks for one linear bound across both parameters. Both language versions state the same domain, exact-value obligation, upper bound, and attainment. The Lean greatest-element condition certifies upper bound and attainment for a candidate function. The manuscript explicitly requires the submitted answer to identify the function’s values.",
+  "source_digest": "4c196555fccb7a5b9d37faa9e1d6ac9480add48a2a7580e6e096933b17b039f7",
+  "target_id": "proposition"
+}
